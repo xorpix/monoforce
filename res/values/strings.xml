@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MonoForce</string>
+    <string-array name="xposed_scope">
+        <item>com.sec.android.app.launcher</item>
+    </string-array>
+</resources>
