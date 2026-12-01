@@ -25,23 +25,24 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'build-tools;32.0.0 platforms;android-35'
+          packages: 'build-tools;34.0.0 platforms;android-35'
           accept-android-sdk-licenses: true
 
       - name: Build APK
         run: |
           set -euo pipefail
-          BT="$(ls -d "$ANDROID_HOME"/build-tools/32* | sort -V | tail -n 1)"
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/34* | sort -V | tail -n 1)"
           JAR="$ANDROID_HOME/platforms/android-35/android.jar"
           JAVAC="$(which javac)"
           export JAVA_TOOL_OPTIONS=
 
-          rm -rf build && mkdir -p build/stubs build/classes
+          rm -rf build && mkdir -p build/stubs build/classes build/dex
 
           J="-source 8 -target 8 -bootclasspath $JAR -encoding UTF-8"
           $JAVAC $J -nowarn -d build/stubs $(find stubs -name '*.java') 2>&1 | grep -vE 'warning|^Note' || true
           $JAVAC $J -Xlint:all,-options -Werror -cp build/stubs -d build/classes $(find src -name '*.java')
-          "$BT/dx" --dex --min-sdk-version=26 --output=build/classes.dex build/classes
+          "$BT/d8" --min-api 26 --output build/dex/ $(find build/classes -name '*.class')
+          cp build/dex/classes.dex build/classes.dex
           "$BT/aapt" package -f -M AndroidManifest.xml -S res -A assets -I "$JAR" -F build/unsigned.apk
           (cd build && "$BT/aapt" add unsigned.apk classes.dex >/dev/null)
           "$BT/zipalign" -f -p 4 build/unsigned.apk build/aligned.apk
