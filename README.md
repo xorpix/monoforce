@@ -8,13 +8,17 @@
   <strong>Force themed (monochrome) icons in One UI Home — for every app, not just those that ship one.</strong>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/LSPosed-required-orange?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Android-13%2B-green?style=flat-square&logo=android"/>
-  <img src="https://img.shields.io/badge/One%20UI-7%2B-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/scope-One%20UI%20Home-lightgrey?style=flat-square"/>
-  <img src="https://img.shields.io/github/v/release/xorpix/monoforce?style=flat-square"/>
-</p>
+<div align="center">
+
+![LSPosed required](https://img.shields.io/badge/LSPosed-required-orange?style=flat-square)
+![Android 13+](https://img.shields.io/badge/Android-13%2B-green?style=flat-square&logo=android)
+![One UI 7+](https://img.shields.io/badge/One%20UI-7%2B-blue?style=flat-square)
+![Scope: One UI Home](https://img.shields.io/badge/scope-One%20UI%20Home-lightgrey?style=flat-square)
+[![Latest release](https://img.shields.io/github/v/release/xorpix/monoforce?style=flat-square)](https://github.com/xorpix/monoforce/releases/latest)
+
+[Download latest release](https://github.com/xorpix/monoforce/releases/latest)
+
+</div>
 
 ---
 
